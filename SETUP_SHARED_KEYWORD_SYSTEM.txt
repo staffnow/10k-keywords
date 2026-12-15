@@ -1,0 +1,50 @@
+SHARED KEYWORD ALLOCATOR — DEPLOYMENT GUIDE
+
+WHAT IS INCLUDED
+- index.html — updated page; preserves the existing interface, Google search, prompt generator, and AI links.
+- keywords_seed.csv — 10,000 unique keywords for the shared database.
+- supabase_01_create_table.sql — creates the database table and indexes.
+- supabase_02_functions.sql — adds the atomic claim/recovery/count functions.
+- supabase_keyword_setup.sql — combined SQL reference (optional; the split files are easier to follow).
+
+STEP 1 — CREATE THE DATABASE
+1. Open https://supabase.com/ and create a new project.
+2. In the project, open SQL Editor.
+3. Paste and run the full contents of supabase_01_create_table.sql.
+4. Open Table Editor and select the new keyword_pool table.
+5. Import keywords_seed.csv. Map the single `keyword` column to `keyword`. Do not import an ID column.
+6. Confirm the table contains 10,000 rows.
+7. Return to SQL Editor and run the full contents of supabase_02_functions.sql.
+8. The final sanity-check query should show 10,000 total rows, 10,000 available, and 0 claimed (unless you have already tested claims).
+
+STEP 2 — CONNECT THE PAGE
+1. In Supabase Project Settings → API, copy the Project URL and the anon/public (publishable) key.
+2. Open index.html in a text editor.
+3. Find these two lines near the start of the JavaScript:
+   const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+   const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+4. Replace only the quoted placeholder values with your Project URL and anon/public key.
+5. Save index.html. Never put a service_role or secret key in this file.
+
+STEP 3 — DEPLOY TO GITHUB PAGES
+1. Open your GitHub repository for this keyword tool.
+2. Upload/replace index.html in the repository's published root folder (usually the repository root).
+3. Commit the change.
+4. In repository Settings → Pages, confirm GitHub Pages is publishing from the correct branch and folder.
+5. Open the published site and test the page.
+
+STEP 4 — TEST SHARED CLAIMING
+1. Open the published page in browser A and claim a keyword.
+2. Open the same page in a private window or a second browser/device and claim another keyword.
+3. The second browser should receive a different keyword. The available count should decrease.
+4. Refresh browser A; it should restore the same assignment.
+
+IMPORTANT LIMITATIONS AND SECURITY
+- The database performs the claim atomically, so two simultaneous requests cannot reserve the same keyword.
+- The browser stores a random device ID in localStorage. Refreshing the same browser restores its assignment. Clearing site data or using a new browser/device creates a new ID and allows another claim. The earlier keyword remains reserved.
+- This version identifies browsers/devices, not real people. To enforce one claim per employee/person across all devices, sign-in with Supabase Auth is needed.
+- The anon/public key is designed for browser use. Never expose the service_role/secret key.
+- Existing claims made in the old local-only version are not automatically imported. If those must remain reserved, export them and import them as claimed rows before launch.
+
+CURRENT CONFIGURATION STATUS
+The HTML is prepared but still contains placeholder Supabase credentials. It will not connect until you create the Supabase project and enter its Project URL and anon/public key. The GitHub deployment also requires access to your repository; I cannot sign in to external accounts or operate your browser from this chat.
