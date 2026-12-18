@@ -1,0 +1,3 @@
+PREVIEW ONLY — no GitHub or Supabase changes have been made.
+
+The backend is a reference implementation, not deployed. Reddit API access must be explicitly approved for this commercial use case before it is activated. After approval, deploy the Worker and D1 database, configure secrets and OAuth redirect URI, test OAuth end-to-end, then integrate the frontend module into the existing index.html.
