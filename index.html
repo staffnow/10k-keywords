@@ -198,12 +198,6 @@ button:hover{background:#105637} button:disabled{opacity:.55;cursor:not-allowed}
   .ai-tool-grid { grid-template-columns: 1fr; }
 }
 
-
-input#redditUsername{display:block;width:100%;padding:14px;border:1px solid #dce6df;border-radius:10px;font:15px system-ui,sans-serif;color:#17251e;background:#fff}
-.verification-card{margin-top:20px;padding:24px;background:#fff;border:1px solid #dce6df;border-radius:16px;text-align:left}
-.verification-card h2{margin:7px 0 8px;font-size:21px;color:#17251e}
-.verification-status{margin-top:14px;padding:12px;border-radius:10px;background:#f4f8f5;color:#46564d;font-size:13px;line-height:1.5}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -213,26 +207,13 @@ input#redditUsername{display:block;width:100%;padding:14px;border:1px solid #dce
   <p>Click once to receive a keyword from the list. Your selection is saved in this browser.</p>
   <div class="counter"><span>Keywords available</span><strong id="remaining">—</strong></div>
   <button id="claimBtn" type="button">Get my keyword</button>
-  <section class="verification-card" id="redditVerification" hidden aria-live="polite">
-    <div class="section-kicker">CONTRIBUTOR ACCESS · REDDIT VERIFICATION</div>
-    <h2>Verify your Reddit account</h2>
-    <p class="section-intro">Your keyword is reserved. Verify a Reddit account with at least 30 total karma to unlock the research instructions.</p>
-    <form id="redditVerifyForm">
-      <label class="prompt-label" for="redditUsername">REDDIT USERNAME</label>
-      <input id="redditUsername" name="redditUsername" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="u/yourusername" required>
-      <button class="guide-action" id="verifyRedditBtn" type="submit">Verify Reddit account</button>
-    </form>
-    <div class="verification-status" id="redditVerificationStatus" role="status">Status: Not verified · Minimum 30 total karma</div>
-    <p class="guide-footnote">Only your public Reddit username and verification result are stored. Do not enter your Reddit password.</p>
-  </section>
-
   <section class="result" id="result" aria-live="polite">
     <div class="result-label">Your assigned keyword</div>
     <div class="keyword" id="keyword"></div>
     <button class="copy" id="copyBtn" type="button">Copy keyword</button>
   </section>
 
-  <section class="workflow-guide" id="googleGuide" hidden>
+  <section class="workflow-guide" id="googleGuide">
     <div class="section-kicker">NEXT STEP · GOOGLE SEARCH</div>
     <h2>Find relevant forum discussions</h2>
     <p class="section-intro">Use your assigned keyword to find conversations where you can add a genuinely useful reply.</p>
@@ -252,7 +233,7 @@ input#redditUsername{display:block;width:100%;padding:14px;border:1px solid #dce
     <button class="guide-action" id="googleSearchBtn" type="button">Search my keyword on Google ↗</button>
   </section>
 
-  <section class="workflow-guide ai-guide" id="aiPromptGuide" hidden>
+  <section class="workflow-guide ai-guide" id="aiPromptGuide">
     <div class="section-kicker">AI COMMENT ASSISTANT</div>
     <h2>Create a natural, relevant forum comment</h2>
     <p class="section-intro">Copy the ready-to-use prompt below, then paste it into ChatGPT or Gemini. Your assigned keyword will be inserted automatically.</p>
@@ -327,8 +308,6 @@ function getClientId() {
 const clientId = getClientId();
 let supabaseClient = null;
 let state = { myKeyword: "" };
-let redditVerified = false;
-const REDDIT_VERIFY_FUNCTION = "reddit-verify-karma"; // Supabase Edge Function must be deployed before live verification.
 let remainingCount = null;
 let isReady = false;
 
