@@ -15,6 +15,7 @@
     if (overlay) return;
     overlay = document.createElement("div");
     overlay.className = "rv-overlay";
+    overlay.hidden = true;
     overlay.id = "redditVerificationOverlay";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
