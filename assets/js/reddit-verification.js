@@ -116,7 +116,16 @@
       };
       if (!config.apiBase) throw new Error("RedditVerification requires apiBase.");
       buildModal();
-      consumeCallbackToken();
+      const hash = new URLSearchParams(window.location.hash.slice(1));
+      if (hash.has("reddit_session") || hash.has("reddit_error")) {
+        consumeCallbackToken();
+      } else if (sessionStorage.getItem("rv_session")) {
+        show();
+        overlay.querySelector("#rvStart").hidden = true;
+        overlay.querySelector("#rvRetry").hidden = false;
+        status("Restoring your verification status…");
+        checkStatus();
+      }
     },
     open() { if (!config) throw new Error("Call mount() first."); show(); },
     checkStatus
